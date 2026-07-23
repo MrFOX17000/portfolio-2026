@@ -1,0 +1,46 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  status: string;
+  nature: string;
+  context: string;
+  role: string;
+  tags: string[];
+}
+
+const { number, title, status, nature, context, role, tags } = Astro.props;
+---
+<article class={`project-dossier project-dossier--${number}`} aria-labelledby={`project-${number}-title`}>
+  <header class="project-dossier__header">
+    <p class="project-dossier__number" aria-label={`Dossier ${number}`}>{number}</p>
+    <div class="project-dossier__classification">
+      <p>{nature}</p>
+      <p>{status}</p>
+    </div>
+  </header>
+
+  <div class="project-dossier__body">
+    <h3 id={`project-${number}-title`}>{title}</h3>
+
+    <div class="project-dossier__context">
+      <p class="project-dossier__label">Contexte</p>
+      <p>{context}</p>
+    </div>
+
+    <div class="project-dossier__role">
+      <p class="project-dossier__label">Rôle de Mathias</p>
+      <p>{role}</p>
+    </div>
+  </div>
+
+  <footer class="project-dossier__footer">
+    <div>
+      <p class="project-dossier__label">Technologies principales</p>
+      <ul class="project-dossier__technologies" aria-label={`Technologies principales de ${title}`}>
+        {tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    </div>
+    <p class="project-dossier__case-study">Étude de cas en préparation</p>
+  </footer>
+</article>

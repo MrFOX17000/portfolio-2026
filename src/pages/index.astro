@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = [
+  {
+    number: '01',
+    title: 'ClarifyCheck',
+    status: 'Projet Symfony en développement',
+    nature: 'Projet personnel',
+    context: 'Application d’aide à la décision fondée sur des questionnaires courts et des cartes de vigilance neutres.',
+    role: 'Conception du domaine, du parcours et de la logique de sélection des cartes.',
+    tags: ['Symfony', 'PHP', 'PostgreSQL', 'PHPUnit'],
+  },
+  {
+    number: '02',
+    title: 'Tunnel de commande viticole',
+    status: 'Réalisation professionnelle confidentielle',
+    nature: 'Projet professionnel confidentiel',
+    context: 'Conception d’un parcours en trois étapes comprenant panier, coordonnées, création de commande et préparation du paiement.',
+    role: 'Conception et développement du tunnel de commande.',
+    tags: ['PHP', 'MVC maison', 'MySQL', 'Paiement externe'],
+  },
+  {
+    number: '03',
+    title: 'Automatisations web',
+    status: 'Laboratoire technique',
+    nature: 'Expérimentations techniques',
+    context: 'Scripts planifiés pour les factures, les audits PageSpeed et la génération de rapports traçables.',
+    role: 'Conception de scripts planifiés et de leur traçabilité.',
+    tags: ['PHP', 'Cron', 'API', 'SQL'],
+  },
+];
+---
+<BaseLayout
+  title="Mathias Renard — Développeur PHP full-stack"
+  description="Portfolio de Mathias Renard, développeur PHP full-stack basé près d’Aix-en-Provence, disponible à partir du 28 novembre 2026."
+>
+  <div class="page-shell">
+    <Header />
+
+    <main id="contenu">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__topline">
+          <p class="eyebrow">Portfolio professionnel · Édition 2026</p>
+          <p class="hero__availability"><span aria-hidden="true"></span> Disponible le 28.11.2026</p>
+        </div>
+
+        <h1 id="hero-title"><span>Mathias</span> <span>Renard</span></h1>
+
+        <div class="hero__statement">
+          <p class="hero__role">Développeur PHP<br />full-stack</p>
+          <div class="hero__intro">
+            <p>J’interviens sur des applications existantes comme sur de nouveaux projets, de la compréhension du besoin jusqu’à la mise en production.</p>
+            <p class="hero__note">Maintenance, fonctionnalités métier, interfaces et livraison&nbsp;: une pratique du web confrontée au terrain.</p>
+          </div>
+        </div>
+
+        <div class="hero__footer">
+          <dl class="hero__metadata">
+            <div><dt>Zone</dt><dd>Gréasque <span aria-hidden="true">→</span> Aix-en-Provence</dd></div>
+            <div><dt>Recherche</dt><dd>CDI / CDD PHP–Symfony</dd></div>
+            <div><dt>Champ</dt><dd>PHP / Symfony / production web</dd></div>
+          </dl>
+          <div class="hero__actions" aria-label="Actions principales">
+            <a class="button button--primary" href="#realisations">Examiner les réalisations <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#contact">Prendre contact <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section id="realisations" class="section" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <p class="eyebrow">Preuves de travail</p>
+          <h2 id="projects-title">Des projets expliqués, pas seulement affichés.</h2>
+        </div>
+        <div class="project-list">
+          {projects.map((project) => <ProjectCard {...project} />)}
+        </div>
+      </section>
+
+      <section id="parcours" class="section journey" aria-labelledby="journey-title">
+        <div class="journey__heading">
+          <div>
+            <p class="eyebrow">Mon parcours</p>
+            <h2 id="journey-title">Des premières bases à une pratique plus rigoureuse.</h2>
+          </div>
+          <p class="journey__intro">Un parcours construit par étapes, entre formation et expérience en production. La professionnalisation est toujours en cours.</p>
+        </div>
+
+        <ol class="journey-timeline" aria-label="Progression de formation et d’expérience professionnelle">
+          <li class="journey-step journey-step--01">
+            <div class="journey-step__marker" aria-hidden="true">01</div>
+            <p class="journey-step__phase">Premières bases</p>
+            <h3>Licence informatique — L1 et L2</h3>
+            <p class="journey-step__description">Découverte de la programmation, de l’algorithmique et des bases du développement.</p>
+          </li>
+
+          <li class="journey-step journey-step--02">
+            <div class="journey-step__marker" aria-hidden="true">02</div>
+            <p class="journey-step__phase">Formation professionnalisante</p>
+            <h3>BTS SIO option SLAM</h3>
+            <p class="journey-step__description">Développement web, bases de données et première alternance.</p>
+          </li>
+
+          <li class="journey-step journey-step--03">
+            <div class="journey-step__marker" aria-hidden="true">03</div>
+            <p class="journey-step__phase">Première expérience web</p>
+            <h3>Webmaster en alternance chez Tikimob</h3>
+            <p class="journey-step__description">WordPress, WooCommerce, intégration de contenus et scène interactive en Three.js.</p>
+          </li>
+
+          <li class="journey-step journey-step--04">
+            <div class="journey-step__marker" aria-hidden="true">04</div>
+            <p class="journey-step__phase">Montée en compétence PHP</p>
+            <h3>POE PHP — Dawan</h3>
+            <p class="journey-step__description">PHP, SQL, Git et initiation à Symfony.</p>
+          </li>
+
+          <li class="journey-step journey-step--05">
+            <div class="journey-step__marker" aria-hidden="true">05</div>
+            <p class="journey-step__phase">Développement en production</p>
+            <h3>Développeur web en alternance chez e-partenaire</h3>
+            <p class="journey-step__description">Maintenance et développement sur plusieurs sites clients en PHP, JavaScript, WordPress et MVC maison, avec déploiements, SEO technique et incidents de production.</p>
+            <p class="journey-step__date">Alternance en cours jusqu’au 27.11.2026</p>
+          </li>
+
+          <li class="journey-step journey-step--06">
+            <div class="journey-step__marker" aria-hidden="true">06</div>
+            <p class="journey-step__phase">Professionnalisation actuelle</p>
+            <h3>Titre professionnel Concepteur développeur d’applications</h3>
+            <p class="journey-step__description">Approfondissement de PHP moderne, Symfony, SQL, Git, Docker, tests et architecture.</p>
+            <p class="journey-step__date">Examen prévu le 28.09.2026</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="contact" class="section contact-dossier" aria-labelledby="contact-title">
+        <header class="contact-dossier__header">
+          <p class="contact-dossier__index">Dossier 04</p>
+          <p class="contact-dossier__kicker">Prochaine collaboration</p>
+          <p class="contact-dossier__status"><span aria-hidden="true"></span> Disponible le 28.11.2026</p>
+        </header>
+
+        <div class="contact-dossier__title">
+          <h2 id="contact-title">Construisons la prochaine étape.</h2>
+          <p>Une recherche ciblée, avec un cadre clair et des informations directement vérifiables.</p>
+        </div>
+
+        <div class="contact-dossier__body">
+          <dl class="contact-dossier__fields">
+            <div>
+              <dt>Opportunité recherchée</dt>
+              <dd>CDI ou CDD en développement PHP/Symfony</dd>
+            </div>
+            <div>
+              <dt>Disponibilité</dt>
+              <dd>À partir du 28 novembre 2026</dd>
+            </div>
+            <div>
+              <dt>Zone</dt>
+              <dd>Gréasque, Aix-en-Provence et Bouches-du-Rhône</dd>
+            </div>
+            <div>
+              <dt>Environnement recherché</dt>
+              <dd>Équipe structurée, revues de code, bonnes pratiques et progression technique</dd>
+            </div>
+          </dl>
+
+          <aside class="contact-dossier__contact" aria-label="Moyens de contact">
+            <div class="contact-dossier__action">
+              <p class="contact-dossier__label">Contact principal · e-mail</p>
+              <a href="mailto:renardmathias2@gmail.com">
+                <span>Écrire à Mathias</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <p>renardmathias2@gmail.com</p>
+            </div>
+
+            <div class="contact-dossier__resources">
+              <p class="contact-dossier__label">Liens secondaires</p>
+              <ul>
+                <li>
+                  <a href="https://github.com/MrFOX17000" target="_blank" rel="noopener noreferrer">
+                    <span>Voir mon GitHub</span><span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.linkedin.com/in/mathias-renard-70a919239/" target="_blank" rel="noopener noreferrer">
+                    <span>Voir mon LinkedIn</span><span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/cv/cv-mathias-renard-developpeur-php-2026.pdf" download>
+                    <span>Télécharger mon CV</span><span aria-hidden="true">↓</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© {new Date().getFullYear()} Mathias Renard</p>
+      <p>Conçu avec Astro, déployé sur Netlify.</p>
+    </footer>
+  </div>
+</BaseLayout>
