@@ -1,28 +1,29 @@
-# Inventaire éditorial initial
+# Inventaire éditorial — 4 novembre 2026
 
-## Réalisations professionnelles potentielles
+## Projets intégrés
 
-- Plateforme photo en ligne : mises à jour annuelles, PHP full-stack, intégration d’un paiement externe.
-- Site viticole : intégration depuis maquettes et tunnel de commande en trois étapes.
-- Plugin WordPress de satisfaction client.
-- Maintenance corrective et évolutive d’un parc de sites clients.
-- SEO technique et données structurées Schema.org.
+| Projet | Statut | Sources inspectées |
+|---|---|---|
+| LIFEPLAY | En développement, fonctionnel en local ; dépôt privé | README, composer.json, package.json, docs/architecture.md, GameSessionStore, AdventureController, arborescence des tests |
+| ClarifyCheck | En production, démonstration publique | Étude de cas et captures existantes, faits de la validation précédente |
+| REELICS | Prototype en développement ; dépôt privé | README, apps/api/composer.json, apps/web/package.json, OpenPack, arborescence des tests et des composants Three.js |
+| Atelier Moka | Prototype fonctionnel, café fictif ; dépôt public | README, package.json, renderBooking.ts, renderFilters.ts |
 
-## Projets personnels potentiels
+Correction par rapport aux informations initiales : LIFEPLAY utilise YAML et session, sans base de données. PostgreSQL appartient à REELICS dans les versions inspectées. Les tests des trois dépôts ont été inspectés, pas exécutés lors de l’intégration au portfolio. Aucun nouveau nombre de tests n’est publié.
 
-- ClarifyCheck — Symfony, domaine métier, sélection de cartes, tests.
-- Le Carnet de Jeu — Symfony, conception multi-groupes, en développement.
-- PHP Learning Lab — PHP moderne, POO, exceptions et tests.
+## Expériences
 
-## Laboratoire technique potentiel
+- e-partenaire : octobre 2025 – 27 novembre 2026, en cours. Développement PHP, maintenance, MySQL, JavaScript, MVC interne, mises en production.
+- Tikimob : 2023–2024, développement web, WordPress/WooCommerce, interfaces, Blender et Three.js.
 
-- Téléchargement automatisé des factures OVH.
-- Moniteur PageSpeed mensuel.
-- Automatisations cron et rapports.
+Seules les descriptions générales et anonymisées sont autorisées. Pas de code professionnel, captures internes, données, configurations ou logos clients sans autorisation.
 
-## Informations à valider avant publication
+Les anciens dossiers « Tunnel de commande viticole » et « Automatisations web » sont conservés sous « Autres réalisations ». Les autres pistes de l’ancien inventaire (plateforme photo, plugin de satisfaction, Le Carnet de Jeu, PHP Learning Lab) restent des possibilités, pas des fiches confirmées pour cette refonte.
 
-- Captures et informations professionnelles autorisées à être publiées.
-- Dépôts GitHub pouvant être rendus publics.
-- Liens de démonstration disponibles.
-- Métriques vérifiables pouvant être citées.
+## Assets et éléments manquants
+
+- Trois captures ClarifyCheck conservées dans public/images/projects/clarifycheck/.
+- Pas de capture réelle LIFEPLAY, REELICS ou Atelier Moka dans le workspace ou les arborescences de captures inspectées.
+- PDF fourni le 4 novembre 2026 intégré tel quel à l’URL existante : CDA obtenu. Les mentions CDI/CDD et « Webmaster » subsistent dans le document fourni.
+- Aucune démonstration publique confirmée pour les trois nouveaux projets.
+- Connexion confirmée via les métadonnées Netlify : site mathias-renard, dépôt MrFOX17000/portfolio-2026, branche de production main.

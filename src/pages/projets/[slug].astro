@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import { projects, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.filter(project => project.slug !== 'clarifycheck').map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<BaseLayout title={`${project.title} — Projet de Mathias Renard`} description={project.context}>
+  <div class="page-shell case-study">
+    <Header />
+    <main id="contenu">
+      <a class="case-back link-action" href="/#realisations">Retour aux projets</a>
+      <section class="case-hero" aria-labelledby="case-title">
+        <p class="case-status">{project.status}</p>
+        <h1 id="case-title">{project.title}</h1>
+        <p class="case-lead">{project.context}</p>
+        <p>{project.role} · Projet personnel</p>
+        <ul class="technology-line" aria-label="Technologies principales">{project.tags.map(tag => <li>{tag}</li>)}</ul>
+      </section>
+      <div class="detail-sections">{project.sections.map(section => <section class="detail-section"><h2>{section.title}</h2><div>{section.text && <p>{section.text}</p>}{section.items && <ul>{section.items.map(item => <li>{item}</li>)}</ul>}</div></section>)}</div>
+      <nav class="case-actions" aria-label={`Liens pour ${project.title}`}>
+        {project.sourceUrl && <a class="button button--primary" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">Voir le code source<span class="sr-only"> (nouvel onglet)</span></a>}
+        {project.privateSource && <p>Code source privé · Projet non déployé publiquement</p>}
+        <a class="link-action" href="mailto:renardmathias2@gmail.com">Échanger sur ce projet</a>
+      </nav>
+    </main>
+    <footer class="site-footer"><a href="/#realisations">Tous les projets</a><p>© {new Date().getFullYear()} Mathias Renard</p></footer>
+  </div>
+</BaseLayout>

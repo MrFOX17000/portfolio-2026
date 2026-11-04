@@ -1,79 +1,23 @@
 ---
-interface Props {
-  number: string;
-  title: string;
-  status: string;
-  nature: string;
-  context: string;
-  role: string;
-  tags: string[];
-  image?: string;
-  imageAlt?: string;
-  demoUrl?: string;
-  sourceUrl?: string;
-  caseStudyUrl?: string;
-}
-
-const {
-  number,
-  title,
-  status,
-  nature,
-  context,
-  role,
-  tags,
-  image,
-  imageAlt,
-  demoUrl,
-  sourceUrl,
-  caseStudyUrl,
-} = Astro.props;
+import type { Project } from '../data/projects';
+interface Props extends Project {}
+const { slug, title, status, context, role, tags, image, imageAlt, demoUrl, sourceUrl, caseStudyUrl, privateSource } = Astro.props;
 ---
-<article class={`project-dossier project-dossier--${number}`} aria-labelledby={`project-${number}-title`}>
-  <header class="project-dossier__header">
-    <p class="project-dossier__number" aria-label={`Dossier ${number}`}>{number}</p>
-    <div class="project-dossier__classification">
-      <p>{nature}</p>
-      <p>{status}</p>
-    </div>
-  </header>
-
-  {image && imageAlt && (
-    <figure class="project-dossier__visual">
-      <img src={image} alt={imageAlt} width="1907" height="957" loading="lazy" decoding="async" />
-      <figcaption>Capture réelle · version publique</figcaption>
-    </figure>
-  )}
-
-  <div class="project-dossier__body">
-    <h3 id={`project-${number}-title`}>{title}</h3>
-
-    <div class="project-dossier__context">
-      <p class="project-dossier__label">Contexte</p>
-      <p>{context}</p>
-    </div>
-
-    <div class="project-dossier__role">
-      <p class="project-dossier__label">Rôle de Mathias</p>
-      <p>{role}</p>
-    </div>
-  </div>
-
-  <footer class="project-dossier__footer">
-    <div>
-      <p class="project-dossier__label">Technologies principales</p>
-      <ul class="project-dossier__technologies" aria-label={`Technologies principales de ${title}`}>
-        {tags.map((tag) => <li>{tag}</li>)}
-      </ul>
-    </div>
-    <p class="project-dossier__case-study">{caseStudyUrl ? 'Étude de cas disponible' : 'Étude de cas en préparation'}</p>
-  </footer>
-
-  {(caseStudyUrl || demoUrl || sourceUrl) && (
-    <nav class="project-dossier__actions" aria-label={`Liens pour ${title}`}>
-      {caseStudyUrl && <a href={caseStudyUrl}>Voir l’étude de cas <span aria-hidden="true">→</span></a>}
-      {demoUrl && <a href={demoUrl} target="_blank" rel="noopener noreferrer">Voir la démonstration <span aria-hidden="true">↗</span></a>}
-      {sourceUrl && <a href={sourceUrl} target="_blank" rel="noopener noreferrer">Voir le code source <span aria-hidden="true">↗</span></a>}
+<article class:list={['project', `project--${slug}`, { 'project--illustrated': image }]} aria-labelledby={`project-${slug}`}>
+  <div class="project__content">
+    <h3 id={`project-${slug}`}><a href={caseStudyUrl}>{title}</a></h3>
+    <p class="project__status">{status}</p>
+    <p class="project__description">{context}</p>
+    <p class="project__role">{role}</p>
+    <ul class="technology-line" aria-label={`Technologies de ${title}`}>
+      {tags.map(tag => <li>{tag}</li>)}
+    </ul>
+    <nav class="project__links" aria-label={`Découvrir ${title}`}>
+      <a class="link-action" href={caseStudyUrl}>Voir le projet</a>
+      {demoUrl && <a class="link-action" href={demoUrl} target="_blank" rel="noopener noreferrer">Démonstration<span class="sr-only"> (nouvel onglet)</span></a>}
+      {sourceUrl && <a class="link-action" href={sourceUrl} target="_blank" rel="noopener noreferrer">Code source<span class="sr-only"> (nouvel onglet)</span></a>}
     </nav>
-  )}
+    {privateSource && <p class="project__privacy">Code privé</p>}
+  </div>
+  {image && imageAlt && <a class="project__image" href={caseStudyUrl} aria-label={`Étude de cas ${title}`} tabindex="-1"><img src={image} alt={imageAlt} width="1907" height="957" loading="lazy" decoding="async" /></a>}
 </article>

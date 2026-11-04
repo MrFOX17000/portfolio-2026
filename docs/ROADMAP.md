@@ -5,38 +5,40 @@
 - [x] Définir le positionnement principal.
 - [x] Choisir Astro et Netlify.
 - [x] Créer le squelette technique.
-- [ ] Valider l’inventaire des réalisations montrables.
-- [ ] Choisir les trois études de cas prioritaires.
+- [x] Valider les descriptions publiques et anonymisées (4 novembre 2026).
+- [x] Inspecter LIFEPLAY, REELICS et Atelier Moka ; conserver ClarifyCheck.
 
 ## Phase 2 — Direction artistique
 
-- [ ] Définir deux pistes visuelles distinctes.
-- [ ] Choisir typographies, palette, rythme et système de composants.
-- [ ] Concevoir la page d’accueil mobile et desktop.
+- [x] Présenter deux pistes et valider la piste B, puis la simplifier.
+- [x] Poser le système blanc cassé / vert profond / citron pâle.
+- [x] Concevoir l’accueil mobile et desktop concis.
 
 ## Phase 3 — Contenu
 
-- [ ] Rédiger l’accueil définitif.
-- [ ] Rédiger les études de cas.
-- [ ] Préparer les captures, schémas et extraits de code.
-- [ ] Ajouter le CV CDI actualisé.
+- [x] Actualiser le profil, le CDI, la mobilité et les diplômes confirmés.
+- [x] Rédiger les fiches des quatre projets personnels.
+- [ ] Recevoir les captures réelles des trois nouveaux projets.
+- [x] Intégrer le PDF actualisé fourni par Mathias le 4 novembre 2026.
 
 ## Phase 4 — Développement
 
-- [ ] Créer la collection de contenu Astro.
-- [ ] Développer les pages projet dynamiques.
-- [ ] Ajouter navigation mobile et interactions légères.
-- [ ] Ajouter formulaire ou contact direct.
+- [x] Centraliser les projets dans un module TypeScript, sans collection.
+- [x] Générer statiquement les nouvelles pages, préserver la route ClarifyCheck.
+- [x] Rendre la navigation utilisable sans JavaScript.
+- [x] Conserver le contact e-mail direct et les ressources publiques.
 
 ## Phase 5 — Qualité
 
-- [ ] Audit accessibilité clavier et lecteur d’écran.
+- [x] Recette navigateur aux largeurs 320, 375, 768, 1024 et 1440 px.
+- [ ] Recette complète au lecteur d’écran.
 - [ ] Audit Lighthouse.
-- [ ] Validation HTML et métadonnées.
+- [x] Contrôle Astro, métadonnées et liens internes générés.
 - [ ] Tests du build Netlify.
 
 ## Phase 6 — Mise en ligne
 
 - [ ] Prévisualisation Netlify sur une branche.
+- [x] Confirmer le site connecté et la branche main via les métadonnées Netlify.
 - [ ] Validation finale.
 - [ ] Remplacement du site actuel.

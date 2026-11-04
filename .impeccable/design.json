@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-04T16:10:45Z",
+  "title": "Design System: Portfolio de Mathias Renard",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Blanc cassé" },
+      "ink": { "role": "primary", "displayName": "Vert profond" },
+      "muted": { "role": "neutral", "displayName": "Vert grisé" },
+      "signal": { "role": "secondary", "displayName": "Citron pâle" },
+      "line": { "role": "neutral", "displayName": "Ligne sauge" },
+      "primary-hover": { "role": "primary", "displayName": "Vert de survol" },
+      "focus": { "role": "functional", "displayName": "Brun de focus" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Nom", "purpose": "Identité principale ; variantes responsives dans le CSS." },
+      "headline": { "displayName": "Section", "purpose": "Repérer les grandes parties." },
+      "title": { "displayName": "Titre", "purpose": "Base des titres de contenu, adaptée aux projets." },
+      "body": { "displayName": "Texte", "purpose": "Lecture sans téléchargement de police." },
+      "label": { "displayName": "Métadonnées", "purpose": "Statuts et technologies en casse naturelle." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "anchor-scroll", "value": "smooth", "purpose": "Défilement des ancres uniquement ; auto si prefers-reduced-motion: reduce. Pas d’animation ou de transition décorative." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "1000px" },
+      { "name": "single-column", "value": "700px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Action principale",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Lien d’action principal, sans mouvement.",
+      "html": "<a class=\"ds-primary\" href=\"#realisations\">Mes projets</a>",
+      "css": ".ds-primary { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:.7rem 1.2rem; border:1px solid var(--color-ink,#20372b); background:var(--color-ink,#20372b); color:var(--color-paper,#fafbf6); font-family:var(--font-body,Arial,Helvetica,sans-serif); font-weight:700; text-decoration:none; } .ds-primary:hover { background:#34563b; } .ds-primary:focus-visible { outline:3px solid #9a431b; outline-offset:5px; }"
+    },
+    {
+      "name": "Lien secondaire",
+      "kind": "button",
+      "refersTo": "link-secondary",
+      "description": "Action secondaire soulignée, sans fond ni bordure.",
+      "html": "<a class=\"ds-secondary\" href=\"#contact\">Me contacter</a>",
+      "css": ".ds-secondary { display:inline-flex; align-items:center; min-height:48px; color:var(--color-ink,#20372b); font-family:var(--font-body,Arial,Helvetica,sans-serif); font-size:.95rem; font-weight:700; text-decoration:underline; text-underline-offset:.3em; text-decoration-thickness:1px; } .ds-secondary:hover { text-decoration-thickness:2px; } .ds-secondary:focus-visible { outline:3px solid #9a431b; outline-offset:5px; }"
+    },
+    {
+      "name": "En-tête et navigation",
+      "kind": "nav",
+      "description": "Signature et trois ancres visibles, y compris sur mobile.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"/\" aria-label=\"Accueil — Mathias Renard\">Mathias Renard<span class=\"ds-dot\" aria-hidden=\"true\"></span></a><nav class=\"ds-nav\" aria-label=\"Navigation principale\"><a href=\"/#realisations\">Projets</a><a href=\"/#parcours\">Parcours</a><a href=\"/#contact\">Contact</a></nav></header>",
+      "css": ".ds-header { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:1.2rem 0; border-bottom:1px solid var(--color-ink,#20372b); color:var(--color-ink,#20372b); font-family:var(--font-body,Arial,Helvetica,sans-serif); } .ds-brand { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; color:inherit; font-size:1.05rem; font-weight:700; text-decoration:none; } .ds-dot { width:.5rem; height:.5rem; background:var(--color-ink,#20372b); } .ds-nav { display:flex; gap:clamp(.7rem,2.5vw,2.5rem); } .ds-nav a { display:inline-flex; align-items:center; min-height:44px; color:inherit; font-size:.95rem; text-decoration:none; text-underline-offset:.3em; } .ds-nav a:hover { text-decoration:underline; text-decoration-thickness:2px; } .ds-header a:focus-visible { outline:3px solid #9a431b; outline-offset:5px; } @media(max-width:700px) { .ds-header { flex-wrap:wrap; gap:.5rem; padding:.75rem 0; } .ds-brand { font-size:1rem; } .ds-nav { gap:1.25rem; } .ds-nav a { font-size:.9rem; } }"
+    },
+    {
+      "name": "Liste de technologies",
+      "kind": "custom",
+      "description": "Liste informative non interactive ; aucun état de survol ou de sélection.",
+      "html": "<ul class=\"ds-technologies\" aria-label=\"Technologies de LIFEPLAY\"><li>Symfony</li><li>Twig</li><li>YAML</li><li>PHPUnit</li></ul>",
+      "css": ".ds-technologies { display:flex; flex-wrap:wrap; gap:.25rem 0; padding:0; margin:0; list-style:none; color:var(--color-muted,#526157); font-family:var(--font-body,Arial,Helvetica,sans-serif); font-size:.85rem; } .ds-technologies li:not(:last-child)::after { content:'/'; margin-inline:.6rem; }"
+    },
+    {
+      "name": "Projet vedette LIFEPLAY",
+      "kind": "card",
+      "refersTo": "project-feature",
+      "description": "Grand lien typographique : preuve réelle sans faux screenshot.",
+      "html": "<a class=\"ds-feature\" href=\"/projets/lifeplay/\" aria-labelledby=\"ds-lifeplay-title ds-lifeplay-caption\"><div class=\"ds-feature-top\"><span>Projet personnel</span><span>En développement</span></div><div class=\"ds-feature-title\"><h2 id=\"ds-lifeplay-title\">LIFEPLAY</h2><p id=\"ds-lifeplay-caption\">Apprendre par les choix.</p></div><div class=\"ds-routes\"><p>Premier appartement</p><p>Premier emploi</p></div><div class=\"ds-feature-bottom\"><span>Symfony · moteur métier · tests</span><span class=\"ds-feature-link\">Voir le projet<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M4 12h15M13 5l7 7-7 7\"/></svg></span></div></a>",
+      "css": ".ds-feature { display:flex; flex-direction:column; justify-content:space-between; min-width:0; min-height:510px; padding:clamp(1.5rem,3.6vw,3.5rem); background:var(--color-signal,#e6edb5); color:var(--color-ink,#20372b); font-family:var(--font-body,Arial,Helvetica,sans-serif); text-decoration:none; } .ds-feature-top,.ds-feature-bottom { display:flex; justify-content:space-between; gap:1rem; font-size:.8rem; } .ds-feature-title { margin:3rem 0 2rem; } .ds-feature-title h2 { margin:0; font-size:clamp(2.5rem,6.4vw,6rem); font-weight:700; line-height:1.08; letter-spacing:-.04em; } .ds-feature-title p { margin:.5rem 0 0; font-size:clamp(1.2rem,2.4vw,2.25rem); line-height:1.25; } .ds-routes { display:flex; flex-wrap:wrap; gap:.5rem 2rem; padding-top:1rem; margin-bottom:2.25rem; border-top:1px solid #9da977; } .ds-routes p { margin:0; font-size:1rem; } .ds-feature-bottom { align-items:end; } .ds-feature-link { display:inline-flex; align-items:center; gap:.6rem; font-weight:700; text-decoration:underline; text-underline-offset:.35em; } .ds-feature:hover .ds-feature-link { text-decoration-thickness:2px; } .ds-feature:focus-visible { outline:3px solid #9a431b; outline-offset:5px; } @media(max-width:1000px) { .ds-feature { min-height:490px; } .ds-feature-top,.ds-feature-bottom { flex-direction:column; align-items:start; gap:.5rem; } } @media(max-width:700px) { .ds-feature { min-height:350px; padding:1.5rem; } .ds-feature-title { margin:2rem 0; } .ds-feature-title h2 { font-size:clamp(2.5rem,13vw,4.5rem); } .ds-feature-title p { font-size:1.35rem; } .ds-routes { flex-direction:column; gap:.5rem; margin-bottom:1.5rem; } .ds-feature-bottom { gap:1.5rem; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Travaux en situation",
+    "overview": "Direction B choisie par Mathias puis simplifiée : rapide, concise, professionnelle. Les réalisations donnent le ton ; une interface sobre les accompagne, sans terminal factice ni mise en scène de preuves inexistantes.\n\nLe système abandonne l’ancien papier chaud, la terre cuite et les titres serif au profit du blanc cassé, du vert profond et du citron pâle. Cette rupture éloigne l’apparence éditoriale générique précédente ; la singularité repose désormais sur les proportions, les retraits et la présence des travaux.",
+    "keyCharacteristics": [
+      "Typographie système franche, sans téléchargement.",
+      "Surfaces plates, séparateurs fins et asymétrie mesurée.",
+      "Accueil synthétique, détails dans les études de cas."
+    ],
+    "rules": [],
+    "dos": [
+      "Do conserver des preuves réelles, des statuts explicites et des limites visibles.",
+      "Do préserver les polices système, le focus visible et la lecture sans JavaScript.",
+      "Do réserver les explications longues aux pages projets et annuler les retraits sur mobile."
+    ],
+    "donts": [
+      "Don't inventer une capture, un terminal, une métrique ou un lien public de dépôt privé.",
+      "Don't réintroduire la palette chaude et les serif de l’ancienne direction.",
+      "Don't ajouter ombres flottantes, halos, jauges, nuages de badges ou animations permanentes."
+    ]
+  }
+}
