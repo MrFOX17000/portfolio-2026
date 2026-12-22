@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Recruteurs et responsables techniques cherchant un développeur junior backend ou fullstack. Secondairement, contacts professionnels et futurs clients.
+Recruteurs et équipes techniques, futurs clients, associations, médias et initiatives engagées.
 
 ## Product Purpose
 
@@ -16,31 +16,31 @@ Montrer rapidement le profil, des réalisations examinables et un moyen de conta
 
 ## Positioning
 
-Développeur web junior orienté PHP/Symfony, avec deux expériences en alternance et des projets personnels d’applications métier. Recherche CDI backend/fullstack dès le 28 novembre 2026 ; ouverture à d’autres technologies.
+Développeur web fullstack spécialisé en PHP et Symfony. Disponible immédiatement pour un CDI ou un CDD en backend ou fullstack. Ouvert aux collaborations professionnelles, associatives ou bénévoles selon les projets.
 
 ## Operating Context
 
-Informations confirmées par Mathias le 4 novembre 2026 : CDA obtenu en 2026 chez Dawan (titre professionnel RNCP niveau 6), BTS SIO SLAM obtenu en 2024 ; alternance e-partenaire d’octobre 2025 au 27 novembre 2026, toujours en cours ; alternance de développement web chez Tikimob en 2023–2024.
+Deux alternances terminées, chez Tikimob à Périgny de février 2023 à juillet 2024 (webmaster), puis chez e-partenaire à Aix-en-Provence du 10 novembre 2025 au 27 novembre 2026 (développeur web). Titre professionnel CDA obtenu chez Dawan en 2026 (RNCP 37873, niveau 6) et BTS SIO SLAM obtenu en 2024.
 
-Près d’Aix-en-Provence ; mobilité France entière, préférences PACA, Charente-Maritime et Dordogne ; présentiel, hybride ou télétravail selon l’opportunité.
+Ribérac (24), Dordogne, France. Mobilité en France selon les opportunités, en présentiel, hybride ou télétravail. Les informations réutilisées sur les pages sont centralisées dans `src/data/profile.ts`.
 
 ## Capabilities and Constraints
 
-Astro 7 statique, CSS natif, aucun JavaScript client ni dépendance ajoutée. Préserver les routes et Netlify existants. Commit, push et publication en attente d’autorisation explicite.
+Astro 7 statique, CSS natif, JavaScript natif pour le menu et les mentions, contact par e-mail uniquement, aucune dépendance ajoutée. Préserver les routes et Netlify existants. Commit, push et publication en attente d’autorisation explicite.
 
-Les réalisations professionnelles restent anonymisées, sans code, données, captures internes ou logos clients non autorisés. Ne pas attribuer Symfony au MVC interne d’e-partenaire.
+La présentation de Château La Canorgue et GRCA est autorisée dans les limites des contributions personnelles. Préserver la confidentialité du code, des données et des interfaces internes. Pour Château La Canorgue, préciser le travail en binôme et attribuer l’accueil au collègue senior. Distinguer le MVC interne d’e-partenaire de Symfony en projets personnels.
 
 ## Brand Commitments
 
-Direction B « Travaux en situation » choisie par Mathias, puis simplifiée : rapide, concise, professionnelle. Pas de terminal factice, de capture inventée ni de texte marketing de remplissage.
+La référence 2027 associe gravure naturaliste et composition éditoriale. Conserver la sobriété, les preuves réelles et la lisibilité.
 
 ## Evidence on Hand
 
 - LIFEPLAY : dépôt privé inspecté ; Symfony/Twig, YAML et session, sans base de données. Tests PHPUnit et Playwright présents. Projet local en développement. Aucune capture réelle disponible dans le portfolio.
 - REELICS : dépôt privé inspecté ; API Symfony, frontend Nuxt/Vue/TypeScript, Three.js et PostgreSQL. Prototype en développement. Aucun déploiement public confirmé.
 - Atelier Moka : dépôt public inspecté ; Vite/TypeScript, catalogue et récapitulatif de réservation local pour un café fictif. Pas de réservation réelle ni de paiement.
-- ClarifyCheck : étude de cas et trois captures déjà présentes ; démo et dépôt publics. Métriques de la dernière validation documentée, pas une nouvelle exécution des tests du projet.
-- CV fourni le 4 novembre 2026 : CDA obtenu et disponibilité confirmés. Intégré sans retouche à l’URL existante. Le PDF mentionne encore CDI/CDD et « Webmaster » chez Tikimob ; le site conserve le positionnement CDI et l’expérience de développement web confirmés par Mathias.
+- ClarifyCheck conserve sa fiche, ses trois captures historiques et son dépôt public. La démonstration était inaccessible lors du contrôle du 20 décembre 2026. Les chiffres proviennent du dépôt du projet.
+- Le CV fourni le 20 décembre 2026 est proposé depuis l’introduction et le pied de page. Le fichier est conservé tel quel.
 
 ## Product Principles
 

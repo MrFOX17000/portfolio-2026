@@ -1,0 +1,23 @@
+---
+import type { professionalProjects } from '../data/projects';
+interface Props { work: typeof professionalProjects[number] }
+const { work } = Astro.props;
+const image = '/images/projects/' + work.capture;
+---
+<article class="work">
+  <img src={image + '-640.webp'} srcset={`${image}-640.webp 640w, ${image}-1280.webp 1280w`}
+    sizes="(max-width: 46rem) 90vw, (max-width: 90rem) 44vw, 630px"
+    alt={work.alt} width="1280" height="640" loading="lazy" />
+  <h3>{work.title}</h3>
+  <p>{work.summary}</p>
+  <p class="work-stack">{work.tags.join(' · ')}</p>
+  <div class="work-links">
+    <a href={work.url}>Voir le site<span class="sr-only"> de {work.title}</span> <span aria-hidden="true">↗</span></a>
+    {work.details && (
+      <details>
+        <summary>{work.details.title}</summary>
+        {work.details.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+      </details>
+    )}
+  </div>
+</article>

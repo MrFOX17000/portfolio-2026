@@ -1,54 +1,102 @@
-export interface Project {
+export interface ProjectSummary {
   slug: string;
   title: string;
   status: string;
   context: string;
-  role: string;
+  contribution?: string;
+  caseStudyUrl?: string;
   tags: string[];
+}
+
+export interface Project extends ProjectSummary {
+  metaDescription: string;
+  role: string;
   image?: string;
   imageAlt?: string;
-  demoUrl?: string;
   sourceUrl?: string;
   caseStudyUrl: string;
   privateSource?: boolean;
   sections: { title: string; text?: string; items?: string[] }[];
 }
 
-export const projects: Project[] = [
+export const professionalProjects = [
+  {
+    title: 'Château La Canorgue',
+    url: 'https://chateaulacanorgue.com/',
+    capture: 'canorgue',
+    alt: 'Page Au cœur du parc du Luberon, avec le jardin du domaine viticole.',
+    summary: 'J’ai développé les pages intérieures du site et sa version anglaise. Pour la boutique privée, j’ai créé le parcours de commande, du panier à l’enregistrement de la commande.',
+    tags: ['PHP', 'MVC interne', 'MySQL', 'JavaScript'],
+    details: {
+      title: 'Boutique et site bilingue',
+      paragraphs: [
+        'Le parcours regroupe le panier, la saisie des informations client et la validation de la commande. J’ai aussi travaillé sur l’interface d’administration de la boutique.',
+        'Pour le site bilingue, j’ai géré les traductions, les adresses des pages en français et en anglais et les redirections. Un développeur senior de l’équipe a réalisé la page d’accueil.',
+      ],
+    },
+  },
+  {
+    title: 'GRCA',
+    url: 'https://grca-courtier-assurance.fr/',
+    capture: 'grca',
+    alt: 'Accueil du cabinet GRCA présentant ses solutions d’assurance.',
+    summary: 'J’ai repris le site d’un cabinet de courtage en assurances pour en refaire l’interface sous WordPress. Avec Elementor, j’ai retravaillé la mise en page et la hiérarchie des contenus.',
+    tags: ['WordPress', 'Elementor'],
+  },
+];
+
+export const clarifyCheck = {
+  slug: 'clarifycheck',
+  title: 'ClarifyCheck',
+  metaDescription: 'ClarifyCheck aide à préparer une démission ou une location. Deux questionnaires adaptent les points à vérifier aux réponses de chacun.',
+  status: 'Projet personnel · code source disponible',
+  context: 'Préparer une démission ou une location avec des points à vérifier ciblés.',
+  role: 'Conception, développement et déploiement',
+  tags: ['PHP', 'Symfony', 'Twig', 'PHPUnit'],
+  image: '/images/projects/clarifycheck/clarifycheck-home.png',
+  imageAlt: 'Accueil de ClarifyCheck avec les questionnaires démission et location.',
+  sourceUrl: 'https://github.com/MrFOX17000/clarifycheck',
+  caseStudyUrl: '/projets/clarifycheck/',
+  sections: [],
+} satisfies Project;
+
+type LocalProject = ProjectSummary & { caseStudyUrl?: never };
+
+export const personalProjects: (Project | LocalProject)[] = [
   {
     slug: 'lifeplay',
     title: 'LIFEPLAY',
-    status: 'En développement · fonctionnel en local',
-    context: 'Explorer les choix du quotidien à travers des aventures interactives.',
+    metaDescription: 'LIFEPLAY simule un premier emménagement ou un premier emploi. On peut revenir sur une décision pour découvrir les conséquences d’un autre choix.',
+    status: 'En développement · Fonctionnel en local',
+    context: 'Que se passe-t-il si je fais un autre choix ? Dans LIFEPLAY, on peut rejouer son premier emménagement ou ses débuts dans un emploi et découvrir les conséquences de ses décisions.',
+    contribution: 'J’ai séparé le moteur de décisions de Symfony pour pouvoir tester les parcours indépendamment de l’interface.',
     role: 'Conception et développement',
-    tags: ['PHP', 'Symfony', 'Twig', 'PHPUnit', 'Playwright'],
+    tags: ['PHP', 'Symfony', 'PHPUnit', 'Playwright'],
     caseStudyUrl: '/projets/lifeplay/',
     privateSource: true,
     sections: [
-      { title: 'Deux façons d’apprendre', text: 'Simuler un premier appartement ou un premier emploi, puis préparer sa situation avec une checklist sourcée.' },
-      { title: 'Mon travail', items: ['Moteur de décisions et de conséquences, avec budget fictif.', 'Reprise d’une décision par rejeu de son historique.', 'Carnet de notions, questionnaires et checklists priorisées.'] },
-      { title: 'Choix techniques', text: 'Symfony 7.4, Twig et contenus YAML versionnés. Le moteur métier est indépendant du framework. L’état des parcours reste temporairement en session, sans compte ni base de données.' },
-      { title: 'Vérification', text: 'Le dépôt contient des tests PHPUnit du moteur, des contenus et des parcours HTTP, ainsi que des tests Playwright du clavier, de l’accessibilité et du fonctionnement sans JavaScript.' },
-      { title: 'Statut', text: 'Projet personnel en développement. Versions locales fonctionnelles ; aucune démonstration publique confirmée. Code source privé.' },
+      { title: 'Mon premier appartement', text: 'Dans ce parcours, on simule un premier emménagement avec un budget fictif. On peut ensuite préparer son propre projet à l’aide d’une liste de démarches classées par priorité, avec les sources à consulter.' },
+      { title: 'Revenir sur un choix', text: 'On peut reprendre une décision passée pour essayer une autre option. Le moteur rejoue l’historique des décisions jusqu’à ce point pour retrouver la situation de départ.' },
+      { title: 'Le moteur de décisions', text: 'J’ai isolé les règles de décision dans du code PHP indépendant de Symfony. Les contenus des parcours sont versionnés en YAML. Symfony 7.4 et Twig assurent la présentation. La progression reste en session, sans compte ni base de données.' },
+      { title: 'Ce que je vérifie', items: [
+        'Avec PHPUnit, je teste la logique du moteur indépendamment de l’interface. D’autres tests portent sur les contenus et les parcours HTTP.',
+        'Avec Playwright, je vérifie les interactions dans le navigateur, notamment la navigation au clavier, l’accessibilité et le fonctionnement sans JavaScript.',
+      ] },
     ],
   },
   {
-    slug: 'clarifycheck',
-    title: 'ClarifyCheck',
-    status: 'En production · démo publique',
-    context: 'Préparer une démission ou une location avec des points à vérifier ciblés.',
-    role: 'Conception, développement et déploiement',
-    tags: ['PHP', 'Symfony', 'Twig', 'PHPUnit'],
-    image: '/images/projects/clarifycheck/clarifycheck-home.png',
-    imageAlt: 'Accueil de ClarifyCheck : questionnaires démission et location.',
-    demoUrl: 'https://clarifycheck.alwaysdata.net',
-    sourceUrl: 'https://github.com/MrFOX17000/clarifycheck',
-    caseStudyUrl: '/projets/clarifycheck/',
-    sections: [],
+    slug: 'pousse-co',
+    title: 'Pousse & Co',
+    status: 'En développement · Projet local',
+    context: 'Je fais évoluer un site vitrine de plantes et d’ateliers vers une boutique en ligne.',
+    contribution: 'J’ai travaillé sur le catalogue et son interface d’administration avec Symfony. Ces deux éléments sont en place. La vente en ligne est encore en développement. Des tests automatisés m’aident à repérer les changements d’affichage.',
+    tags: ['PHP', 'Symfony 7.4 LTS', 'PostgreSQL', 'Docker'],
   },
+  clarifyCheck,
   {
     slug: 'reelics',
     title: 'REELICS',
+    metaDescription: 'Avec REELICS, on ouvre des packs de cartes de films et de séries pour constituer sa collection. Je développe ce prototype avec Symfony et Nuxt.',
     status: 'Prototype en développement',
     context: 'Collectionner des cartes de films et de séries, de l’ouverture du pack à la collection.',
     role: 'Conception et développement',
@@ -66,6 +114,7 @@ export const projects: Project[] = [
   {
     slug: 'atelier-moka',
     title: 'Atelier Moka',
+    metaDescription: 'Atelier Moka est un prototype de café céramique fictif. On y choisit une pièce dans le catalogue et on simule une réservation en quatre étapes.',
     status: 'Prototype fonctionnel · concept fictif',
     context: 'Choisir une céramique et préparer une réservation dans un café fictif.',
     role: 'Développement frontend',
@@ -81,3 +130,6 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+// Seules les fiches existantes alimentent les routes et le sitemap.
+export const projects = personalProjects.filter((project): project is Project => 'sections' in project);

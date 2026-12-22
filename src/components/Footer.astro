@@ -1,0 +1,49 @@
+---
+import Navigation from './Navigation.astro';
+import { profile } from '../data/profile';
+---
+<footer>
+  <div class="wrap">
+    <div class="signature">
+      <a href="/" aria-label="Accueil"><img width="66" height="49" src="/mr-ivoire.svg" alt="" /></a>
+      <p>{profile.name}<br/>{profile.role}</p>
+    </div>
+    <nav aria-label="Pied de page"><Navigation /></nav>
+    <div class="links">
+      <a href={profile.github}>GitHub</a>
+      <a href={profile.linkedin}>LinkedIn</a>
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <a href={profile.cv} download>Mon CV (PDF)</a>
+    </div>
+    <details open>
+      <summary>Mentions légales et données personnelles</summary>
+      <div id="confidentialite" tabindex="-1">
+        <h2>Édition et hébergement</h2>
+        <p>© {new Date().getFullYear()} {profile.name}, éditeur et directeur de la publication de ce portfolio personnel. Les captures des sites illustrent mes contributions chez e-partenaire. Les marques et visuels appartiennent à leurs titulaires.</p>
+        <p>Hébergement par <a href="https://www.netlify.com/">Netlify, Inc.</a>, 101 2nd Street, San Francisco, CA 94105, États-Unis. Téléphone indiqué dans la notice californienne de Netlify <a href="tel:+14153233482">+1 415 323 3482</a>. Contact <a href="mailto:support@netlify.com">support@netlify.com</a>.</p>
+        <h2>Données personnelles</h2>
+        <p>Le lien de contact ouvre votre messagerie si elle est configurée. Si vous m’écrivez, je traite votre adresse, le contenu de votre courriel et les informations que vous choisissez de joindre pour répondre à votre demande et suivre notre échange.</p>
+        <p>En tant que responsable de ce traitement, je m’appuie sur mon intérêt légitime à répondre aux sollicitations liées à mon parcours et aux projets qui me sont proposés. Je suis seul à consulter ces messages. J’utilise Gmail, le service de messagerie de Google, pour recevoir et envoyer ces courriels. Évitez de joindre des données sensibles.</p>
+        <p>Pour les demandes ordinaires restées sans suite, je supprime les échanges six mois après notre dernier contact.</p>
+        <p>Pour toute question ou pour exercer vos droits d’accès, de rectification, d’effacement, de limitation, d’opposition ou de portabilité, selon votre situation, écrivez-moi à <a href={`mailto:${profile.email}`}>{profile.email}</a>. Vous pouvez adresser une réclamation à la <a href="https://www.cnil.fr/">CNIL</a>.</p>
+        <a class="return-contact" href="/#contact">Retour au contact</a>
+      </div>
+    </details>
+  </div>
+</footer>
+<script>
+  const notice = document.getElementById('confidentialite')!;
+  const panel = notice.closest('details')!;
+  panel.open = location.hash === '#confidentialite';
+  function showNotice() {
+    if (location.hash !== '#confidentialite') return;
+    panel.open = true;
+    notice.focus();
+    notice.scrollIntoView();
+  }
+  document.querySelector('#contact a[href="#confidentialite"]')?.addEventListener('click', () => {
+    panel.open = true;
+  });
+  showNotice();
+  window.addEventListener('hashchange', showNotice);
+</script>

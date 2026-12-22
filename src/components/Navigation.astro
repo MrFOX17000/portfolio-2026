@@ -1,0 +1,7 @@
+---
+const links = [
+  ['realisations', 'Réalisations'], ['projets', 'Projets'], ['savoir-faire', 'Savoir-faire'],
+  ['parcours', 'Parcours'], ['a-propos', 'À propos'], ['contact', 'Contact']
+];
+---
+{links.map(([id, label]) => <a href={`/#${id}`}>{label}{id === 'contact' && <span aria-hidden="true"> ↗</span>}</a>)}

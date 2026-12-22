@@ -1,21 +1,21 @@
-# Positionnement — actualisé le 4 novembre 2026
+# Positionnement — actualisé le 20 décembre 2026
 
-Développeur web junior, orienté PHP/Symfony et applications backend ou fullstack.
+Développeur web fullstack spécialisé en PHP et Symfony. Création et évolution de sites professionnels, notamment avec WordPress, et développement d’applications web.
 
 ## Recherche
 
-CDI dès le 28 novembre 2026. Priorité PHP/Symfony, ouverture à d’autres technologies. Intérêt pour les éditeurs de logiciels, applications métier et pratiques modernes ; ESN selon les missions et perspectives.
+Disponible immédiatement pour un CDI ou un CDD en backend ou fullstack. Ouvert aux collaborations professionnelles, associatives ou bénévoles selon les projets.
 
 ## Mobilité
 
-Près d’Aix-en-Provence, mobile en France entière. Préférences : PACA, Charente-Maritime et Dordogne. Présentiel, hybride ou télétravail selon les conditions.
+Ribérac (24), Dordogne, France. Mobile en France selon les opportunités. Présentiel, hybride ou télétravail.
 
 ## Preuves
 
-Deux alternances en développement web, chez Tikimob puis e-partenaire. CDA obtenu en 2026 (Dawan, titre professionnel RNCP niveau 6), BTS SIO SLAM obtenu en 2024.
+Deux alternances terminées chez Tikimob puis e-partenaire. Titre professionnel CDA obtenu en 2026 chez Dawan (RNCP 37873, niveau 6), BTS SIO option SLAM obtenu en 2024.
 
-LIFEPLAY est le projet principal ; ClarifyCheck apporte une démonstration publique ; REELICS présente un prototype fullstack ; Atelier Moka montre le travail frontend.
+Présenter Château La Canorgue (travail en binôme, pages intérieures, boutique et administration) et GRCA (refonte WordPress et Elementor) avant la liste des projets personnels. LIFEPLAY ouvre la section des projets personnels. Pour ClarifyCheck, privilégier les captures historiques et le code public. REELICS et Atelier Moka illustrent respectivement le travail fullstack et frontend.
 
 ## Ton
 
-Rapide, concis, professionnel. Statuts exacts, une phrase par projet sur l’accueil, détails dans les études de cas. Distinguer technologies professionnelles et personnelles. Pas de résultats inventés, de captures fictives ou de liens vers les dépôts privés.
+Concis et professionnel. Distinguer les contributions personnelles et collectives, les technologies professionnelles et personnelles et le statut des prototypes. Éviter les résultats inventés, les captures fictives et les liens vers les dépôts privés.

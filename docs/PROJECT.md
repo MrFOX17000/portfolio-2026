@@ -2,7 +2,7 @@
 
 ## Problème à résoudre
 
-Le portfolio actuel ne reflète plus suffisamment l’expérience professionnelle, le positionnement PHP full-stack ni le niveau d’exigence visé pour une recherche de CDI/CDD à partir du 28 novembre 2026.
+Montrer le travail livré en entreprise et les projets personnels de Mathias. Rendre sa disponibilité immédiate, sa recherche de CDI ou CDD et son ouverture aux collaborations faciles à repérer.
 
 ## Objectif principal
 
@@ -10,9 +10,9 @@ Convaincre un recruteur ou responsable technique que Mathias sait comprendre un 
 
 ## Public prioritaire
 
-1. Recruteurs et responsables techniques recherchant un développeur PHP/Symfony junior.
-2. Agences web, ESN et équipes produit dans les Bouches-du-Rhône.
-3. Contacts professionnels souhaitant comprendre rapidement les réalisations et compétences de Mathias.
+1. Recruteurs et responsables techniques recherchant un développeur backend ou fullstack.
+2. Futurs clients ayant un projet de création ou de reprise de site.
+3. Associations, médias et initiatives engagées.
 
 ## Promesse
 

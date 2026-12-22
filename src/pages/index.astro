@@ -1,66 +1,96 @@
 ---
+import { Image } from 'astro:assets';
+import fox from '../assets/renard-gravure.png';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { projects } from '../data/projects';
+import Work from '../components/Work.astro';
+import Contact from '../components/Contact.astro';
+import Icon from '../components/Icon.astro';
+import { education, experiences, profile } from '../data/profile';
+import { professionalProjects, personalProjects } from '../data/projects';
+
+const skills = [
+  ['code', 'Développement PHP', 'Je développe des fonctionnalités comme un panier, un espace privé ou une interface d’administration. Je travaille aussi sur les bases de données qui les alimentent.'],
+  ['layers', 'Interfaces web', 'Je reprends des sites existants et j’organise les contenus pour qu’on puisse trouver une information ou remplir un formulaire aussi bien sur téléphone que sur ordinateur.'],
+  ['leaf', 'Qualité et référencement', 'Je vérifie les redirections, les erreurs 404 et les données structurées. Sur mes projets personnels, j’automatise aussi des tests pour repérer les régressions.']
+] as const;
+const interests = [
+  ['run', 'Course à pied en club'], ['chess', 'Échecs'], ['games', 'Jeux vidéo'],
+  ['key', 'Escape games'], ['leaf', 'Nature et animaux']
+] as const;
 ---
-<BaseLayout title="Mathias Renard — Développeur PHP / Symfony junior" description="Développeur web junior PHP/Symfony, backend et fullstack. CDA obtenu en 2026, deux expériences en alternance. Recherche CDI dès le 28 novembre 2026, mobile en France.">
-  <div class="page-shell">
-    <Header />
-    <main id="contenu">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__identity">
-          <div>
-            <h1 id="hero-title">Mathias<br />Renard</h1>
-            <p class="hero__role">Développeur web junior<br />PHP / Symfony</p>
-            <p class="hero__job">CDI backend ou fullstack</p>
-          </div>
-          <div>
-            <p class="hero__availability">Disponible le <time datetime="2026-11-28">28 novembre 2026</time></p>
-            <p class="hero__location">Près d’Aix-en-Provence<br />Mobile en France</p>
-            <div class="hero__actions"><a class="button button--primary" href="#realisations">Mes projets</a><a class="link-action" href="#contact">Me contacter</a></div>
-          </div>
+<BaseLayout
+  title={`${profile.name} — Développeur PHP et Symfony à Ribérac`}
+  description="Développeur web fullstack à Ribérac, en Dordogne, je présente mes réalisations en PHP et WordPress et mes projets Symfony. Disponible pour un CDI ou un projet."
+>
+  <main id="contenu">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Mathias <em>Renard</em></h1>
+        <p class="role">{profile.role} <span>PHP &amp; Symfony</span></p>
+        <p class="intro">Je conçois des sites et des applications web simples à utiliser, soignés et pensés pour durer.</p>
+        <div class="availability">
+          <span>Disponible pour un CDI ou un projet.</span>
+          <span><svg width="16" height="20" viewBox="0 0 16 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 20Q1 12 1 8a7 7 0 1 1 14 0Q15 12 8 20M8 5a3 3 0 1 0 .1 0"/></svg>{profile.city} · Mobile en France</span>
         </div>
-        <a class="hero__feature" href="/projets/lifeplay/" aria-labelledby="featured-title featured-caption">
-          <div class="hero__feature-top"><span>Projet personnel</span><span>En développement</span></div>
-          <div class="hero__feature-title"><h2 id="featured-title">LIFEPLAY</h2><p id="featured-caption">Apprendre par les choix.</p></div>
-          <div class="hero__routes" aria-label="Deux aventures"><p>Premier appartement</p><p>Premier emploi</p></div>
-          <div class="hero__feature-bottom"><span>Symfony · moteur métier · tests</span><span class="feature-link">Voir le projet<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></span></div>
-        </a>
-      </section>
-
-      <section id="realisations" class="projects-section" aria-labelledby="projects-title">
-        <div class="section-heading"><h2 id="projects-title">Projets personnels</h2><p>Conception, code et expérimentation.</p></div>
-        <div class="project-list">{projects.map(project => <ProjectCard {...project} />)}</div>
-        <details class="other-work">
-          <summary>Autres réalisations</summary>
-          <div class="other-work__list">
-            <article><h3>Tunnel de commande viticole</h3><p>Projet professionnel confidentiel</p><p>Conception et développement du panier, des coordonnées et de la création de commande.</p><p class="other-work__tech">PHP · MVC interne · MySQL · paiement externe</p></article>
-            <article><h3>Automatisations web</h3><p>Laboratoire technique</p><p>Scripts planifiés pour les factures, les audits PageSpeed et les rapports traçables.</p><p class="other-work__tech">PHP · cron · API · SQL</p></article>
-          </div>
-        </details>
-      </section>
-
-      <section id="parcours" class="experience-section" aria-labelledby="journey-title">
-        <div class="section-heading"><h2 id="journey-title">Expérience & formation</h2></div>
-        <div class="experience-layout">
-          <div class="experience-list">
-            <article class="experience"><p class="experience__date">Oct. 2025 — 27 nov. 2026 · en cours</p><h3>e-partenaire</h3><p class="experience__role">Développeur web en alternance</p><p>Fonctionnalités métier, maintenance PHP, bases MySQL et mises en production sur plusieurs sites clients.</p><p class="experience__tech">PHP · JavaScript · MySQL · MVC interne</p></article>
-            <article class="experience"><p class="experience__date">2023 — 2024 · Périgny</p><h3>Tikimob</h3><p class="experience__role">Développeur web en alternance</p><p>Sites web, e-commerce et interfaces. Participation à une visualisation 3D interactive.</p><p class="experience__tech">WordPress · WooCommerce · PHP · JavaScript · Blender · Three.js</p></article>
-          </div>
-          <div class="education">
-            <h3>Formation</h3>
-            <dl><div><dt>2026 · obtenu</dt><dd><strong>Concepteur développeur d’applications</strong><span>Titre professionnel · RNCP niveau 6 · Dawan</span></dd></div><div><dt>2024 · obtenu</dt><dd><strong>BTS SIO — option SLAM</strong></dd></div><div><dt>Formation PHP</dt><dd><strong>POE PHP — Dawan</strong></dd></div><div><dt>Premières bases</dt><dd><strong>Licence informatique — L1 et L2</strong></dd></div></dl>
-          </div>
+        <div class="actions">
+          <a href="#realisations">Mes réalisations <span aria-hidden="true">↓</span></a>
+          <a href={profile.cv} download>Mon CV <span aria-hidden="true">↓</span><span class="sr-only"> (PDF)</span></a>
         </div>
-      </section>
-
-      <section id="contact" class="contact-section" aria-labelledby="contact-title">
-        <div class="contact__heading"><h2 id="contact-title">Parlons de votre équipe.</h2><a class="contact__email" href="mailto:renardmathias2@gmail.com">renardmathias2@gmail.com<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></a></div>
-        <div class="contact__details"><p>CDI backend / fullstack<br /><strong>Dès le 28 novembre 2026</strong></p><p>France entière · présentiel, hybride ou télétravail<br />Préférences : PACA, Charente-Maritime, Dordogne</p><p>Équipe structurée, revues de code<br />et progression technique.</p></div>
-        <nav class="contact__links" aria-label="Liens professionnels"><a href="https://github.com/MrFOX17000" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (nouvel onglet)</span></a><a href="https://www.linkedin.com/in/mathias-renard-70a919239/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (nouvel onglet)</span></a><a href="/cv/cv-mathias-renard-developpeur-php-2026.pdf" download>Télécharger mon CV (PDF)</a></nav>
-      </section>
-    </main>
-    <footer class="site-footer"><p>© {new Date().getFullYear()} Mathias Renard</p><p>Astro · Netlify</p></footer>
-  </div>
+      </div>
+      <div class="engraving">
+        <Image
+          class="fox" src={fox} alt="" format="webp" quality={88}
+          width={576} widths={[320, 360, 480, 576, 640, 720, 960, 1152]}
+          sizes="(max-width: 46rem) min(88vw, 22rem), (max-width: 56rem) 36.54vw, min(39.15vw, calc(36rem - 0.9vw))"
+          loading="eager" fetchpriority="high"
+        />
+      </div>
+    </section>
+    <section class="wrap block" id="realisations" tabindex="-1">
+      <h2>Réalisations professionnelles</h2>
+      <p class="work-context">J’ai travaillé sur ces deux sites pendant mon alternance chez e-partenaire, à Aix-en-Provence.</p>
+      <div class="works">{professionalProjects.map(work => <Work work={work} />)}</div>
+    </section>
+    <section class="wrap block" id="projets" tabindex="-1">
+      <h2>Projets personnels</h2>
+      {personalProjects.map(project => <ProjectCard project={project} />)}
+    </section>
+    <section class="wrap block" id="savoir-faire" tabindex="-1">
+      <h2>Savoir-faire</h2>
+      <div class="skills">
+        {skills.map(([icon, title, copy]) => <div><Icon name={icon} /><h3>{title}</h3><p>{copy}</p></div>)}
+      </div>
+      <p class="stack"><strong>En entreprise</strong> · PHP, MySQL, JavaScript et WordPress.<br/>
+        <strong>Sur mes projets personnels</strong> · Symfony, PostgreSQL, Docker, PHPUnit et Playwright.</p>
+    </section>
+    <section class="wrap block" id="parcours" tabindex="-1">
+      <h2>Parcours</h2>
+      <div class="journey">
+        <div>
+          <h3>Expériences</h3>
+          {experiences.map(item => <article>
+            <h4>{item.company} · {item.city}</h4>
+            <p>{item.role}</p><small>{item.displayPeriod ?? item.period}</small>
+            <p>{item.description}</p>
+          </article>)}
+        </div>
+        <div>
+          <h3>Formation</h3>
+          {education.map(item => <article>
+            <h4>{item.title}</h4><small>{item.period} · {item.details}</small>
+          </article>)}
+        </div>
+      </div>
+    </section>
+    <section id="a-propos" tabindex="-1">
+      <div class="wrap">
+        <h2>Au-delà du code</h2>
+        <p>Je cours en club, je joue aux échecs et j’ai déjà participé à des dizaines d’escape games.</p>
+        <p>Je m’intéresse de plus en plus à la condition animale et à la préservation des écosystèmes. J’aimerais aider une association ou un média à rendre ces sujets accessibles en ligne, y compris à titre bénévole.</p>
+        <ul>{interests.map(([icon, label]) => <li><Icon name={icon} />{label}</li>)}</ul>
+      </div>
+    </section>
+    <Contact />
+  </main>
 </BaseLayout>

@@ -1,23 +1,22 @@
 ---
-import type { Project } from '../data/projects';
-interface Props extends Project {}
-const { slug, title, status, context, role, tags, image, imageAlt, demoUrl, sourceUrl, caseStudyUrl, privateSource } = Astro.props;
+import type { ProjectSummary } from '../data/projects';
+interface Props { project: ProjectSummary }
+const { project } = Astro.props;
 ---
-<article class:list={['project', `project--${slug}`, { 'project--illustrated': image }]} aria-labelledby={`project-${slug}`}>
-  <div class="project__content">
-    <h3 id={`project-${slug}`}><a href={caseStudyUrl}>{title}</a></h3>
-    <p class="project__status">{status}</p>
-    <p class="project__description">{context}</p>
-    <p class="project__role">{role}</p>
-    <ul class="technology-line" aria-label={`Technologies de ${title}`}>
-      {tags.map(tag => <li>{tag}</li>)}
-    </ul>
-    <nav class="project__links" aria-label={`Découvrir ${title}`}>
-      <a class="link-action" href={caseStudyUrl}>Voir le projet</a>
-      {demoUrl && <a class="link-action" href={demoUrl} target="_blank" rel="noopener noreferrer">Démonstration<span class="sr-only"> (nouvel onglet)</span></a>}
-      {sourceUrl && <a class="link-action" href={sourceUrl} target="_blank" rel="noopener noreferrer">Code source<span class="sr-only"> (nouvel onglet)</span></a>}
-    </nav>
-    {privateSource && <p class="project__privacy">Code privé</p>}
+<article class:list={['personal', { 'personal--featured': project.contribution }]}>
+  <h3>
+    {project.caseStudyUrl
+      ? <a href={project.caseStudyUrl}>{project.title} <span aria-hidden="true">→</span></a>
+      : project.title}
+  </h3>
+  <div>
+    <p>{project.context}</p>
+    {project.contribution && (
+      <>
+        <p>{project.contribution}</p>
+        <p class="personal-stack">{project.tags.join(' · ')}</p>
+      </>
+    )}
+    <small>{project.status}</small>
   </div>
-  {image && imageAlt && <a class="project__image" href={caseStudyUrl} aria-label={`Étude de cas ${title}`} tabindex="-1"><img src={image} alt={imageAlt} width="1907" height="957" loading="lazy" decoding="async" /></a>}
 </article>

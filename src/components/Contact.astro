@@ -1,0 +1,23 @@
+---
+import { profile } from '../data/profile';
+---
+<section id="contact" tabindex="-1" class="wrap">
+  <div>
+    <h2>Me contacter</h2>
+    <p>Vous recrutez un développeur PHP ? Je serais heureux de découvrir votre équipe et les projets sur lesquels vous travaillez.</p>
+    <p>Je suis disponible dès maintenant pour un CDI ou un CDD en back-end ou fullstack. Basé à Ribérac, je suis mobile en France et ouvert au télétravail.</p>
+    <p>Je suis aussi ouvert aux projets associatifs, y compris à titre bénévole.</p>
+  </div>
+  <div class="direct">
+    <h3>Par e-mail</h3>
+    <p>Vous pouvez cliquer sur mon adresse ou la copier dans votre messagerie.</p>
+    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+    <a class="privacy" href="#confidentialite">Utilisation de vos données</a>
+  </div>
+</section>
+<style>
+  .direct { padding: var(--lg) var(--md); position: relative; isolation: isolate; border: 1px solid var(--color-border); border-radius: .6rem; align-self: center }
+  .direct::before { content: ""; position: absolute; z-index: -1; top: 0; right: 0; width: 6rem; height: 5rem; background: url(/images/feuillage.webp) top right / cover no-repeat; mask-image: radial-gradient(ellipse at top right, black, transparent 72%) }
+  .privacy { display: block; width: fit-content; margin-top: var(--sm) }
+  h3 { margin-bottom: var(--md) }
+</style>

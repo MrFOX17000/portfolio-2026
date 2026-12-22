@@ -1,39 +1,31 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-
-const demoUrl = 'https://clarifycheck.alwaysdata.net';
-const sourceUrl = 'https://github.com/MrFOX17000/clarifycheck';
+import { clarifyCheck } from '../../data/projects';
+import { profile } from '../../data/profile';
 ---
 <BaseLayout
-  title="ClarifyCheck — Application Symfony de questionnaires conditionnels"
-  description="Étude de cas de ClarifyCheck, une application Symfony qui génère des points à vérifier à partir de questionnaires conditionnels sur la démission et la location."
+  title={`${clarifyCheck.title} — Projet de ${profile.name}`}
+  description={clarifyCheck.metaDescription}
+  shareImage={{ src: clarifyCheck.image, alt: clarifyCheck.imageAlt, width: 1907, height: 957 }}
 >
   <div class="page-shell case-study">
-    <header class="case-study__topbar">
-      <a class="case-study__brand" href="/">Mathias Renard</a>
-      <a class="case-study__back" href="/#realisations"><span aria-hidden="true">←</span> Retour aux projets</a>
-    </header>
-
     <main id="contenu">
+      <a class="case-back" href="/#projets">Retour aux projets</a>
       <section class="case-hero" aria-labelledby="case-title">
-        <div class="case-hero__meta">
-          <p>Projet personnel</p>
-          <p><span aria-hidden="true"></span> En production</p>
-        </div>
+        <p class="case-status">{clarifyCheck.status}</p>
         <h1 id="case-title">ClarifyCheck</h1>
         <div class="case-hero__summary">
           <p>Application Symfony qui aide à préparer des situations importantes grâce à des questionnaires conditionnels et des résultats ciblés.</p>
           <p>ClarifyCheck permet de faire le point avant une démission ou une location. L’application affiche uniquement les éléments correspondant aux réponses fournies, sans prendre de décision à la place de l’utilisateur.</p>
         </div>
-        <nav class="case-actions" aria-label="Liens du projet ClarifyCheck">
-          <a class="button button--primary" href={demoUrl} target="_blank" rel="noopener noreferrer">Voir la démonstration <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">Voir le code source <span aria-hidden="true">↗</span></a>
-        </nav>
+        <div class="case-actions">
+          <a class="button button--primary" href={clarifyCheck.sourceUrl} target="_blank" rel="noopener noreferrer">Voir le code source<span class="sr-only"> (nouvel onglet)</span></a>
+        </div>
       </section>
 
       <figure class="case-cover">
-        <img src="/images/projects/clarifycheck/clarifycheck-home.png" alt="Page d’accueil de ClarifyCheck avec les parcours démission et location." width="1907" height="957" decoding="async" />
-        <figcaption>Accueil de l’application publique · français et anglais</figcaption>
+        <img src={clarifyCheck.image} alt="Page d’accueil de ClarifyCheck avec les parcours démission et location." width="1907" height="957" decoding="async" />
+        <figcaption>Capture de l’accueil de ClarifyCheck · français et anglais</figcaption>
       </figure>
 
       <div class="case-sections">
@@ -49,7 +41,7 @@ const sourceUrl = 'https://github.com/MrFOX17000/clarifycheck';
           <p class="case-section__index">02 · Objectif</p>
           <div>
             <h2 id="objective-title">Préparer sans décider à la place de l’utilisateur.</h2>
-            <p>L’objectif est de proposer un outil simple, neutre et accessible qui structure la réflexion sans remplacer un professionnel. Deux questionnaires publics couvrent actuellement la démission et la location.</p>
+            <p>L’objectif est de proposer un outil simple, neutre et accessible qui structure la réflexion sans remplacer un professionnel. Les deux questionnaires couvrent la démission et la location.</p>
           </div>
         </section>
 
@@ -63,7 +55,6 @@ const sourceUrl = 'https://github.com/MrFOX17000/clarifycheck';
               <li>Conserver une cohérence entre les résultats HTML, PDF et texte.</li>
               <li>Rendre le questionnaire compréhensible et accessible.</li>
               <li>Couvrir exhaustivement les combinaisons valides.</li>
-              <li>Déployer réellement l’application Symfony.</li>
             </ul>
           </div>
         </section>
@@ -84,22 +75,15 @@ const sourceUrl = 'https://github.com/MrFOX17000/clarifycheck';
         <section class="case-section" aria-labelledby="quality-title">
           <p class="case-section__index">05 · Qualité et vérification</p>
           <div>
-            <h2 id="quality-title">Vérifier les parcours, pas seulement quelques exemples.</h2>
-            <dl class="case-quality">
-              <div><dt>Tests</dt><dd>44</dd></div>
-              <div><dt>Assertions</dt><dd>256</dd></div>
-              <div><dt>Démission</dt><dd>15&nbsp;552 combinaisons</dd></div>
-              <div><dt>Location</dt><dd>34&nbsp;560 combinaisons</dd></div>
-              <div><dt>Total exploré</dt><dd>50&nbsp;112 combinaisons valides</dd></div>
-            </dl>
-            <p>La dernière validation comprend également un audit Composer sans avis de sécurité, une recette responsive et clavier, ainsi qu’un déploiement public sur Alwaysdata.</p>
+            <h2 id="quality-title">Vérifier les parcours de bout en bout</h2>
+            <p>Les vérifications automatisées portent sur les combinaisons de réponses des parcours démission et location. L’objectif est de vérifier que chaque personne obtient les points de vigilance qui correspondent à sa situation.</p>
           </div>
         </section>
 
         <section class="case-section" aria-labelledby="result-title">
           <p class="case-section__index">06 · Résultat</p>
           <div>
-            <h2 id="result-title">Une application publique, utilisable sans compte.</h2>
+            <h2 id="result-title">Des questionnaires utilisables sans compte.</h2>
             <p>Le MVP propose deux questionnaires complets, des résultats contextualisés et des exports PDF et texte. Les réponses déclenchent uniquement les points pertinents pour la situation décrite.</p>
           </div>
         </section>
@@ -121,11 +105,10 @@ const sourceUrl = 'https://github.com/MrFOX17000/clarifycheck';
 
       <section class="case-conclusion" aria-labelledby="conclusion-title">
         <h2 id="conclusion-title">Examiner ClarifyCheck.</h2>
-        <p>La démonstration permet de parcourir les deux situations publiques. Le dépôt documente l’implémentation Symfony et les vérifications automatisées.</p>
-        <nav class="case-actions" aria-label="Liens finaux du projet ClarifyCheck">
-          <a class="button button--primary" href={demoUrl} target="_blank" rel="noopener noreferrer">Voir la démonstration <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">Voir le code source <span aria-hidden="true">↗</span></a>
-        </nav>
+        <p>Le dépôt GitHub documente l’implémentation Symfony et les vérifications automatisées.</p>
+        <div class="case-actions">
+          <a class="button button--primary" href={clarifyCheck.sourceUrl} target="_blank" rel="noopener noreferrer">Voir le code source<span class="sr-only"> (nouvel onglet)</span></a>
+        </div>
       </section>
     </main>
   </div>

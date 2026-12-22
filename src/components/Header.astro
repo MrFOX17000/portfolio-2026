@@ -1,8 +1,36 @@
-<header class="site-header">
-  <a class="brand" href="/" aria-label="Accueil — Mathias Renard">Mathias Renard<span class="brand-dot" aria-hidden="true"></span></a>
-  <nav aria-label="Navigation principale">
-    <a href="/#realisations">Projets</a>
-    <a href="/#parcours">Parcours</a>
-    <a href="/#contact">Contact</a>
-  </nav>
+---
+import Navigation from './Navigation.astro';
+import { profile } from '../data/profile';
+---
+<header class="wrap site-header">
+  <a href="/" aria-label={`Accueil — ${profile.name}`}><img src="/mr.svg" width="72" height="54" alt="" /></a>
+  <button hidden aria-controls="primary" aria-expanded="false" aria-label="Menu principal">
+    <svg width="32" height="28" viewBox="0 0 32 28" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6h28M2 14h28M2 22h28"/></svg>
+  </button>
+  <nav id="primary" aria-label="Navigation principale"><Navigation /></nav>
 </header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.site-header button')!;
+  const nav = document.getElementById('primary')!;
+  const mobile = matchMedia('(max-width: 56rem)');
+  function setMenu(open: boolean) {
+    toggle.hidden = !mobile.matches;
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.hidden = mobile.matches && !open;
+  }
+  setMenu(false);
+  mobile.addEventListener('change', () => setMenu(false));
+  toggle.onclick = () => setMenu(nav.hidden);
+  nav.onclick = (event) => {
+    const link = (event.target as Element).closest('a');
+    if (!link || !mobile.matches) return;
+    setMenu(false);
+    document.querySelector<HTMLElement>(link.hash)?.focus({ preventScroll: true });
+  };
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+</script>
